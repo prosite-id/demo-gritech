@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipe Portal Griya Teknologi</title>
+<style>
+:root{--bg:#F4F7F8;--panel:#fff;--ink:#14232B;--mu:#5B6B73;--line:#D8E0E3;--acc:#0E9F8E;--acc-s:#D5F3EE;--acc-d:#0B6F63;--warn:#FCEBC8;--warn-d:#8A5A00;--bad:#FBDAD3;--bad-d:#B3402F;--blue:#DCE8FB;--blue-d:#1F4E9A;--vio:#E7DEFA;--vio-d:#5B3AA6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14.5px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+header.top{position:sticky;top:0;z-index:20;background:#0B1F2A;color:#fff;display:flex;align-items:center;gap:14px;padding:10px 18px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.02em}.brand small{display:block;font-weight:500;font-size:11px;color:#8FB1BD;letter-spacing:.08em;text-transform:uppercase}
+.sp{flex:1}
+.role{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#B9CBD3}
+.role select{background:#12303F;border:1px solid #2A5568;color:#fff;border-radius:8px;padding:6px 10px}
+.bell{position:relative;background:#12303F;border:1px solid #2A5568;color:#fff;border-radius:10px;padding:6px 12px;cursor:pointer}
+.bell b{position:absolute;top:-6px;right:-6px;background:#E5484D;color:#fff;border-radius:99px;font-size:11px;padding:1px 6px}
+#notifs{position:absolute;right:18px;top:54px;width:340px;max-height:60vh;overflow:auto;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(11,31,42,.2);padding:8px;display:none}
+#notifs.on{display:block}
+#notifs .n{padding:9px 10px;border-bottom:1px solid var(--line);font-size:13px}#notifs .n:last-child{border:0}
+#notifs .n small{display:block;color:var(--mu);margin-top:2px}
+.app{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 56px)}
+nav{background:var(--panel);border-right:1px solid var(--line);padding:14px 10px}
+nav button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:9px;cursor:pointer;color:var(--mu);font-weight:600}
+nav button:hover{background:#EEF2F3}nav button.on{background:var(--acc-s);color:var(--acc-d)}
+nav .who{padding:6px 12px 14px;font-size:12.5px;color:var(--mu);border-bottom:1px solid var(--line);margin-bottom:10px}
+nav .who b{display:block;color:var(--ink);font-size:14px}
+main{padding:22px 26px 60px;max-width:1100px}
+.screen{display:none}.screen.on{display:block}
+h2{font-size:24px;letter-spacing:-.01em;margin-bottom:4px}
+.lead{color:var(--mu);margin-bottom:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card h3{font-size:16px;margin-bottom:8px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.kpi b{display:block;font-size:28px;letter-spacing:-.02em}.kpi span{color:var(--mu);font-size:13px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;font-size:14px}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mu)}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#E6EBED;color:#46565E;white-space:nowrap}
+.c-teal{background:var(--acc-s);color:var(--acc-d)}.c-warn{background:var(--warn);color:var(--warn-d)}.c-blue{background:var(--blue);color:var(--blue-d)}.c-vio{background:var(--vio);color:var(--vio-d)}.c-bad{background:var(--bad);color:var(--bad-d)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;cursor:pointer;font-weight:600;font-size:13px}
+.btn:hover{border-color:var(--acc)}.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn.pri:hover{background:var(--acc-d)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=text],input[type=number],select,textarea{border:1px solid #C3CFD4;border-radius:9px;padding:8px 10px;background:#fff;max-width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #9ADBD2;border-color:var(--acc)}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}.field label{font-size:12.5px;color:var(--mu);font-weight:600}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.col{background:#E9EEF0;border-radius:12px;padding:10px;min-height:160px}
+.col h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:8px}
+.task{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;font-size:13.5px}
+.task .m{color:var(--mu);font-size:12px;margin:3px 0 6px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.steps .chip.cur{background:var(--acc);color:#fff}.steps .chip.done{background:var(--acc-s);color:var(--acc-d)}
+.chat{display:grid;grid-template-columns:1fr;gap:10px}
+.msgs{background:#EEF2F3;border-radius:12px;padding:14px;height:380px;overflow:auto}
+.msg{display:flex;flex-direction:column;align-items:flex-start;margin-bottom:10px}.msg.me{align-items:flex-end}
+.msg .meta{font-size:11.5px;color:var(--mu);margin-bottom:3px}
+.msg .bub{max-width:80%;padding:9px 13px;border-radius:13px;background:#fff;border:1px solid var(--line);white-space:pre-wrap;word-break:break-word}
+.msg.me .bub{background:var(--acc);color:#fff;border-color:var(--acc)}
+.msg .bub.del{font-style:italic;color:var(--mu);background:#F4F7F8}
+.msg .file{margin-top:6px;font-size:12.5px;padding:5px 9px;border:1px dashed #9FB1B9;border-radius:8px;background:rgba(255,255,255,.7);color:var(--ink)}
+.msg .acts{margin-top:4px;display:flex;gap:8px;font-size:12px;color:var(--mu)}
+.msg .acts button{border:0;background:none;color:var(--acc-d);cursor:pointer;font-weight:700;font-size:12px}
+.msg .acts span{color:#9AA8AF}
+.compose{display:flex;gap:8px;align-items:flex-end}.compose textarea{flex:1;min-height:42px;max-height:130px;resize:vertical}
+.attach{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mu)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0B1F2A;color:#fff;padding:10px 16px;border-radius:10px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:90vw}
+#toast.on{opacity:1}
+.note{font-size:12.5px;color:var(--mu)}
+.mt{margin-top:10px}
+.hint{background:#EEF7F5;border:1px solid #BFE6DF;border-radius:10px;padding:10px 12px;font-size:13px;color:#0B5F55;margin-bottom:14px}
+main{min-width:0}.card{overflow-x:auto}
+@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.role{font-size:12px}.brand small{display:none}nav{display:flex;overflow:auto;gap:4px;border-right:0;border-bottom:1px solid var(--line);padding:8px}nav .who{display:none}nav button{white-space:nowrap;width:auto}.g2,.g3,.g4{grid-template-columns:1fr}.board{grid-template-columns:1fr 1fr}main{padding:16px 14px 60px}#notifs{right:8px;width:calc(100vw - 16px)}}
+@media(max-width:520px){.board{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">Griya Teknologi<small>Portal kerja · prototipe</small></div>
+  <div class="sp"></div>
+  <label class="role">Simulasi peran
+    <select id="role" aria-label="Simulasi peran">
+      <option value="pemilik">Pemilik</option>
+      <option value="admin" selected>Admin / PM</option>
+      <option value="freelancer">Freelancer</option>
+      <option value="klien">Klien</option>
+    </select>
+  </label>
+  <button class="bell" id="bell" aria-label="Notifikasi">🔔<b id="bellN" hidden>0</b></button>
+  <div id="notifs"></div>
+</header>
+<div class="app">
+  <nav id="nav"></nav>
+  <main id="main">
+    <section class="screen" id="v-dasbor" data-layar="Dasbor"></section>
+    <section class="screen" id="v-permintaan" data-layar="Permintaan masuk"></section>
+    <section class="screen" id="v-penawaran" data-layar="Penawaran"></section>
+    <section class="screen" id="v-proyek" data-layar="Proyek"></section>
+    <section class="screen" id="v-papan" data-layar="Papan tugas"></section>
+    <section class="screen" id="v-chat" data-layar="Chat proyek"></section>
+    <section class="screen" id="v-tagihan" data-layar="Tagihan"></section>
+    <section class="screen" id="v-freelancer" data-layar="Freelancer"></section>
+    <section class="screen" id="v-klien" data-layar="Portal klien"></section>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var rp=function(n){return "Rp "+Number(n).toLocaleString("id-ID")};
+var now=function(){return new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"}).replace(".",".")};
+
+var ROLES={
+  pemilik:{label:"Pemilik",name:"Bagas",menu:["dasbor","permintaan","penawaran","proyek","papan","chat","tagihan","freelancer"],home:"dasbor"},
+  admin:{label:"Admin / PM",name:"Maya",menu:["dasbor","permintaan","penawaran","proyek","papan","chat","tagihan","freelancer"],home:"dasbor"},
+  freelancer:{label:"Freelancer",name:"Rina",menu:["dasbor","papan","chat"],home:"dasbor"},
+  klien:{label:"Klien",name:"Sari (Kopi Senja)",menu:["klien","chat","tagihan"],home:"klien"}
+};
+var SCREENS={dasbor:"Dasbor",permintaan:"Permintaan masuk",penawaran:"Penawaran",proyek:"Proyek",papan:"Papan tugas",chat:"Chat proyek",tagihan:"Tagihan",freelancer:"Freelancer",klien:"Portal klien"};
+var STATUSES=["Permintaan diterima","Penawaran","Menunggu DP","Dikerjakan","Menunggu persetujuan Anda","Revisi","Menunggu pelunasan","Selesai"];
+var COLS=["Belum mulai","Dikerjakan","Direview","Selesai"];
+var ALLOWED=["pdf","docx","xlsx","png","jpg","jpeg","zip"];
+var MAXB=10*1024*1024;
+
+var S={
+  role:"admin",screen:"dasbor",sel:"P-101",bellOpen:false,editing:null,
+  requests:[
+    {id:"R-21",nama:"Klinik Sehat Sentosa",kebutuhan:"Sistem antrean pasien online",tgl:"13 Des"},
+    {id:"R-22",nama:"Toko Buku Pelangi",kebutuhan:"Website toko dengan katalog dan keranjang",tgl:"14 Des"}
+  ],
+  quotes:[
+    {id:"Q-07",klien:"Warung Bu Tari",judul:"Aplikasi kasir warung",harga:32000000,minggu:6,status:"Draf"},
+    {id:"Q-08",klien:"Bengkel Maju Jaya",judul:"Aplikasi servis dan stok",harga:21000000,minggu:5,status:"Terkirim"}
+  ],
+  projects:[
+    {id:"P-101",nama:"Website Toko Kopi Senja",klien:"Kopi Senja",nilai:18000000,fase:"kerja"},
+    {id:"P-102",nama:"Aplikasi Kasir Warung Bu Tari",klien:"Warung Bu Tari",nilai:32000000,fase:"Menunggu pelunasan"},
+    {id:"P-103",nama:"Sistem Antrean Klinik Sehat",klien:"Klinik Sehat",nilai:25000000,fase:"Menunggu DP"},
+    {id:"P-104",nama:"Katalog Online Kopi Senja",klien:"Kopi Senja",nilai:12000000,fase:"Menunggu DP"}
+  ],
+  freelancers:[
+    {nama:"Rina",skill:"Frontend (React)"},{nama:"Dimas",skill:"Desain UI/UX"},{nama:"Fajar",skill:"Backend (Node.js)"}
+  ],
+  tasks:[
+    {id:"T1",p:"P-101",judul:"Penyiapan server staging",who:"Fajar",st:"Selesai",rev:0,klien:"setuju",catatan:"Cek env sebelum rilis."},
+    {id:"T2",p:"P-101",judul:"Desain halaman beranda",who:"Dimas",st:"Dikerjakan",rev:1,klien:"revisi",catatan:"Klien ingin warna lebih hangat."},
+    {id:"T3",p:"P-101",judul:"Halaman katalog produk",who:"Rina",st:"Belum mulai",rev:0,klien:null,catatan:""},
+    {id:"T4",p:"P-101",judul:"Formulir pemesanan",who:"Rina",st:"Direview",rev:0,klien:null,catatan:"Validasi nomor telepon sudah."},
+    {id:"T5",p:"P-101",judul:"Halaman tentang kami",who:"Dimas",st:"Direview",rev:2,klien:"menunggu",catatan:"Sudah 2 kali revisi gratis."},
+    {id:"T6",p:"P-101",judul:"Integrasi peta lokasi",who:null,st:"Belum mulai",rev:0,klien:null,catatan:""},
+    {id:"T7",p:"P-102",judul:"Modul transaksi kasir",who:"Fajar",st:"Selesai",rev:0,klien:"setuju",catatan:""},
+    {id:"T8",p:"P-102",judul:"Laporan harian",who:"Fajar",st:"Selesai",rev:1,klien:"setuju",catatan:""}
+  ],
+  invoices:[
+    {id:"INV-101A",p:"P-101",jenis:"DP 50%",jml:9000000,st:"Lunas",bukti:"bukti-dp.jpg"},
+    {id:"INV-102A",p:"P-102",jenis:"DP 50%",jml:16000000,st:"Lunas",bukti:"bukti-dp.jpg"},
+    {id:"INV-102B",p:"P-102",jenis:"Pelunasan 50%",jml:16000000,st:"Menunggu verifikasi",bukti:"bukti-pelunasan.png"},
+    {id:"INV-103A",p:"P-103",jenis:"DP 50%",jml:12500000,st:"Menunggu pembayaran",bukti:null},
+    {id:"INV-104A",p:"P-104",jenis:"DP 50%",jml:6000000,st:"Menunggu pembayaran",bukti:null}
+  ],
+  members:{"P-101":["Rina"],"P-102":[],"P-103":[],"P-104":[]},
+  chats:{
+    "P-101":[
+      {id:1,who:"Sari (Kopi Senja)",role:"Klien",text:"Bisa ganti warna tombol jadi cokelat?",age:95},
+      {id:2,who:"Maya",role:"Admin",text:"Bisa, kami kerjakan hari ini.",age:90},
+      {id:3,who:"Maya",role:"Admin",text:"Ini mockup warna terbaru.",file:{name:"mockup-warna-v2.png",size:480000},age:30},
+      {id:4,who:"Sari (Kopi Senja)",role:"Klien",text:"Siap, setuju. Terima kasih!",age:12},
+      {id:5,who:"Maya",role:"Admin",text:"Tugas halaman beranda masuk revisi ya.",age:5}
+    ],
+    "P-102":[{id:1,who:"Maya",role:"Admin",text:"Semua tugas sudah selesai, tagihan pelunasan kami kirim.",age:200}],
+    "P-103":[],"P-104":[]
+  },
+  notifs:[],audit:[]
+};
+var nextId=100;
+
+function me(){return ROLES[S.role]}
+function role(){return S.role}
+function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove("on")},3200)}
+function audit(text){S.audit.unshift({t:now(),who:me().name+" ("+me().label+")",text:text})}
+function notify(to,text,wa){S.notifs.unshift({to:to,text:text,wa:!!wa,t:now(),read:false})}
+function proj(id){return S.projects.filter(function(p){return p.id===id})[0]}
+function tasksOf(id){return S.tasks.filter(function(t){return t.p===id})}
+function statusOf(p){
+  if(p.fase!=="kerja")return p.fase;
+  var ts=tasksOf(p.id);
+  if(ts.some(function(t){return t.klien==="menunggu"||t.klien==="menunggu-biaya-klien"}))return "Menunggu persetujuan Anda";
+  if(ts.some(function(t){return t.klien==="revisi"||t.klien==="menunggu-biaya-admin"}))return "Revisi";
+  return "Dikerjakan";
+}
+function chip(st){
+  var c={"Dikerjakan":"c-teal","Menunggu persetujuan Anda":"c-warn","Revisi":"c-bad","Selesai":"c-teal","Lunas":"c-teal","Menunggu verifikasi":"c-warn","Menunggu pembayaran":"c-warn","Menunggu DP":"c-warn","Menunggu pelunasan":"c-warn","Draf":"","Terkirim":"c-blue","Disetujui":"c-teal"}[st]||"";
+  return '<span class="chip '+c+'">'+esc(st)+'</span>';
+}
+function visibleProjects(){
+  var r=role(),n=me().name;
+  if(r==="klien")return S.projects.filter(function(p){return p.klien==="Kopi Senja"});
+  if(r==="freelancer")return S.projects.filter(function(p){return tasksOf(p.id).some(function(t){return t.who===n})});
+  return S.projects;
+}
+function chatProjects(){
+  var r=role(),n=me().name;
+  if(r==="freelancer")return visibleProjects().filter(function(p){return S.members[p.id].indexOf(n)>-1});
+  return visibleProjects();
+}
+function fmtSize(b){return b<1000?b+" B":b<1e6?Math.round(b/1000)+" KB":(b/1e6).toFixed(1).replace(".",",")+" MB"}
+function checkFile(f,limit){
+  var ext=(f.name.split(".").pop()||"").toLowerCase();
+  if(/(^|\/)(\.env|id_rsa)|\.(pem|key|p12)$/i.test(f.name))return "Berkas ini berisi kunci atau kata sandi dan ditolak.";
+  if(ALLOWED.indexOf(ext)<0)return "Jenis berkas ."+ext+" tidak diizinkan. Gunakan PDF, DOCX, XLSX, PNG, JPG, atau ZIP.";
+  if(f.size>(limit||MAXB))return "Berkas "+fmtSize(f.size)+" melebihi batas "+fmtSize(limit||MAXB)+".";
+  return null;
+}
+
+/* ---------- views ---------- */
+var VIEWS={};
+VIEWS.dasbor=function(){
+  var r=role(),h='<h2>Dasbor</h2>';
+  if(r==="freelancer"){
+    var mine=S.tasks.filter(function(t){return t.who===me().name});
+    h+='<p class="lead">Tugas yang ditugaskan kepada Anda. Proyek lain dan harga tidak ditampilkan.</p><div class="card"><h3>Tugas saya</h3><table><tr><th>Tugas</th><th>Proyek</th><th>Status</th></tr>'+
+      mine.map(function(t){return '<tr><td>'+esc(t.judul)+'</td><td>'+esc(t.p)+'</td><td>'+chip(t.st)+'</td></tr>'}).join("")+'</table></div>';
+    return h;
+  }
+  var aktif=S.projects.filter(function(p){return p.fase==="kerja"}).length;
+  var verif=S.invoices.filter(function(i){return i.st==="Menunggu verifikasi"}).length;
+  var review=S.tasks.filter(function(t){return t.st==="Direview"&&!t.klien}).length;
+  var biaya=S.tasks.filter(function(t){return t.klien==="menunggu-biaya-admin"}).length;
+  h+='<p class="lead">Ringkasan usaha hari ini.</p><div class="grid g4"><div class="card kpi"><b>'+aktif+'</b><span>Proyek dikerjakan</span></div><div class="card kpi"><b>'+S.requests.length+'</b><span>Permintaan baru</span></div><div class="card kpi"><b>'+S.quotes.filter(function(q){return q.status==="Terkirim"}).length+'</b><span>Penawaran menunggu klien</span></div><div class="card kpi"><b>'+verif+'</b><span>Bukti transfer menunggu verifikasi</span></div></div>';
+  h+='<div class="card"><h3>Perlu tindakan</h3><ul style="padding-left:18px">'+
+    (S.requests.length?'<li>'+S.requests.length+' permintaan baru belum dibuatkan penawaran</li>':'')+
+    (review?'<li>'+review+' tugas menunggu review Admin</li>':'')+
+    (biaya?'<li>'+biaya+' revisi berbayar menunggu biaya dari Admin</li>':'')+
+    (verif?'<li>'+verif+' bukti transfer menunggu verifikasi Pemilik</li>':'')+
+    (!S.requests.length&&!review&&!biaya&&!verif?'<li>Tidak ada yang menunggu.</li>':'')+'</ul></div>';
+  h+='<div class="card"><h3>Jejak perubahan</h3>'+(S.audit.length?'<table><tr><th>Waktu</th><th>Siapa</th><th>Perubahan</th></tr>'+S.audit.slice(0,8).map(function(a){return '<tr><td>'+a.t+'</td><td>'+esc(a.who)+'</td><td>'+esc(a.text)+'</td></tr>'}).join("")+'</table>':'<p class="note">Belum ada perubahan pada sesi ini. Coba setujui penawaran, ubah status tugas, atau hapus pesan: setiap perubahan penting tercatat di sini.</p>')+'</div>';
+  return h;
+};
+VIEWS.permintaan=function(){
+  var h='<h2>Permintaan masuk</h2><p class="lead">Calon klien mengirim lewat formulir, atau Admin menginputnya sendiri.</p>';
+  h+='<div class="card"><h3>Input permintaan manual</h3><div class="row"><input type="text" id="rq-nama" placeholder="Nama usaha atau klien"><input type="text" id="rq-keb" placeholder="Kebutuhan singkat" style="flex:1;min-width:200px"><button class="btn pri" data-act="req-add">Tambah</button></div></div>';
+  h+='<div class="card"><h3>Daftar permintaan</h3>'+(S.requests.length?'<table><tr><th>Klien</th><th>Kebutuhan</th><th>Masuk</th><th></th></tr>'+S.requests.map(function(q){return '<tr><td>'+esc(q.nama)+'</td><td>'+esc(q.kebutuhan)+'</td><td>'+esc(q.tgl)+'</td><td><button class="btn pri" data-act="req-quote" data-id="'+q.id+'">Buat penawaran</button></td></tr>'}).join("")+'</table>':'<p class="note">Tidak ada permintaan baru.</p>')+'</div>';
+  return h;
+};
+VIEWS.penawaran=function(){
+  var h='<h2>Penawaran</h2><p class="lead">Harga dan estimasi waktu. Perubahan harga tercatat di jejak.</p><div class="card">';
+  h+=S.quotes.length?'<table><tr><th>Klien</th><th>Judul</th><th>Harga (Rp)</th><th>Minggu</th><th>Status</th><th></th></tr>'+S.quotes.map(function(q){
+    var edit=q.status==="Draf";
+    return '<tr><td>'+esc(q.klien)+'</td><td>'+esc(q.judul)+'</td><td>'+(edit?'<input type="number" id="qp-'+q.id+'" value="'+q.harga+'" style="width:130px">':rp(q.harga))+'</td><td>'+(edit?'<input type="number" id="qm-'+q.id+'" value="'+q.minggu+'" style="width:70px">':q.minggu)+'</td><td>'+chip(q.status)+'</td><td>'+
+      (edit?'<button class="btn pri" data-act="q-send" data-id="'+q.id+'">Kirim ke klien</button>':q.status==="Terkirim"?'<div class="row"><button class="btn" data-act="q-approve" data-id="'+q.id+'">Simulasi: klien setuju</button><button class="btn" data-act="q-revise" data-id="'+q.id+'">Klien minta revisi</button></div>':'')+'</td></tr>'}).join("")+'</table>':'<p class="note">Belum ada penawaran.</p>';
+  return h+'</div>';
+};
+VIEWS.proyek=function(){
+  var h='<h2>Proyek</h2><p class="lead">Semua proyek dengan delapan status yang dilihat klien.</p>';
+  h+='<div class="steps">'+STATUSES.map(function(s){return '<span class="chip">'+esc(s)+'</span>'}).join("")+'</div><div class="card"><table><tr><th>Proyek</th><th>Klien</th><th>Nilai</th><th>Status</th><th>Tugas selesai</th><th></th></tr>';
+  h+=S.projects.map(function(p){
+    var ts=tasksOf(p.id),done=ts.filter(function(t){return t.st==="Selesai"}).length;
+    var can=p.fase==="kerja"&&ts.length&&done===ts.length&&role()==="admin";
+    return '<tr><td><b>'+esc(p.id)+'</b> '+esc(p.nama)+'</td><td>'+esc(p.klien)+'</td><td>'+rp(p.nilai)+'</td><td>'+chip(statusOf(p))+'</td><td>'+done+' / '+ts.length+'</td><td><div class="row"><button class="btn" data-act="open-board" data-id="'+p.id+'">Papan</button><button class="btn" data-act="open-chat" data-id="'+p.id+'">Chat</button>'+(can?'<button class="btn pri" data-act="p-final" data-id="'+p.id+'">Terbitkan pelunasan</button>':'')+'</div></td></tr>';
+  }).join("");
+  return h+'</table><p class="note mt">Tombol "Terbitkan pelunasan" muncul untuk Admin saat semua tugas proyek sudah selesai.</p></div>';
+};
+function projectSelect(list){
+  if(list.length<2)return "";
+  return '<div class="field" style="max-width:340px"><label for="selp">Proyek</label><select id="selp" data-sel="1">'+list.map(function(p){return '<option value="'+p.id+'"'+(p.id===S.sel?" selected":"")+'>'+esc(p.id+" · "+p.nama)+'</option>'}).join("")+'</select></div>';
+}
+VIEWS.papan=function(){
+  var list=visibleProjects();
+  if(!list.length)return '<h2>Papan tugas</h2><p class="lead">Belum ada proyek yang ditugaskan kepada Anda.</p>';
+  if(!list.some(function(p){return p.id===S.sel}))S.sel=list[0].id;
+  var r=role(),n=me().name,p=proj(S.sel),h='<h2>Papan tugas</h2><p class="lead">'+(r==="freelancer"?"Anda hanya melihat proyek yang ditugaskan. Harga tidak ditampilkan.":"Tugas per status. Klien menyetujui hasil sebelum tugas selesai.")+'</p>'+projectSelect(list);
+  h+='<div class="row" style="margin-bottom:10px"><b>'+esc(p.nama)+'</b>'+chip(statusOf(p))+'</div><div class="board">';
+  COLS.forEach(function(c){
+    h+='<div class="col"><h4>'+c+'</h4>';
+    tasksOf(p.id).filter(function(t){return t.st===c}).forEach(function(t){
+      var b="";
+      if(r==="freelancer"&&t.who===n){
+        if(t.st==="Belum mulai")b='<button class="btn pri" data-act="t-start" data-id="'+t.id+'">Mulai kerjakan</button>';
+        if(t.st==="Dikerjakan")b='<button class="btn pri" data-act="t-submit" data-id="'+t.id+'">Serahkan untuk review</button>';
+      }
+      if(r==="admin"){
+        if(t.st==="Belum mulai"&&!t.who)b='<div class="row"><select id="as-'+t.id+'">'+S.freelancers.map(function(f){return '<option>'+f.nama+'</option>'}).join("")+'</select><button class="btn" data-act="t-assign" data-id="'+t.id+'">Tugaskan</button></div>';
+        if(t.st==="Direview"&&!t.klien)b='<div class="row"><button class="btn pri" data-act="t-show" data-id="'+t.id+'">Tunjukkan ke klien</button><button class="btn" data-act="t-return" data-id="'+t.id+'">Kembalikan</button></div>';
+        if(t.klien==="menunggu-biaya-admin")b='<div class="row"><input type="number" id="fee-'+t.id+'" placeholder="Biaya revisi (Rp)" style="width:150px"><button class="btn pri" data-act="a-fee" data-id="'+t.id+'">Kirim ke klien</button></div>';
+      }
+      var ks={menunggu:'<span class="chip c-warn">Menunggu klien</span>',revisi:'<span class="chip c-bad">Revisi</span>',"menunggu-biaya-admin":'<span class="chip c-warn">Biaya revisi: Admin</span>',"menunggu-biaya-klien":'<span class="chip c-warn">Biaya: menunggu klien</span>',setuju:'<span class="chip c-teal">Disetujui klien</span>'}[t.klien]||"";
+      h+='<div class="task"><b>'+esc(t.judul)+'</b><div class="m">'+(t.who?esc(t.who):"Belum ditugaskan")+' · revisi '+t.rev+' (gratis sampai 2)</div>'+ks+(r!=="klien"&&t.catatan?'<div class="note mt">Catatan internal: '+esc(t.catatan)+'</div>':"")+(b?'<div class="mt">'+b+'</div>':"")+'</div>';
+    });
+    h+='</div>';
+  });
+  h+='</div>';
+  if(r==="admin")h+='<div class="card mt"><h3>Tambah tugas</h3><div class="row"><input type="text" id="nt" placeholder="Judul tugas" style="flex:1;min-width:220px"><button class="btn pri" data-act="t-add">Tambah ke '+esc(p.id)+'</button></div></div>';
+  return h;
+};
+VIEWS.chat=function(){
+  var list=chatProjects(),r=role();
+  if(!list.length)return '<h2>Chat proyek</h2><p class="lead">Anda belum diikutsertakan di ruang chat mana pun. Admin yang menambahkan freelancer ke ruang chat.</p>';
+  if(!list.some(function(p){return p.id===S.sel}))S.sel=list[0].id;
+  var p=proj(S.sel),msgs=S.chats[p.id],n=me().name;
+  var h='<h2>Chat proyek</h2><p class="lead">Satu ruang obrolan untuk tiap proyek. Pesan tampil langsung dan riwayat tersimpan.</p>'+projectSelect(list);
+  h+='<div class="card"><div class="row" style="justify-content:space-between;margin-bottom:10px"><div><b>'+esc(p.nama)+'</b><div class="note">Peserta: '+esc(p.klien)+', Admin Maya, Pemilik'+S.members[p.id].map(function(x){return ", "+esc(x)}).join("")+'</div></div><div class="row">';
+  if(r==="admin")h+='<select id="addm">'+S.freelancers.filter(function(f){return S.members[p.id].indexOf(f.nama)<0}).map(function(f){return '<option>'+f.nama+'</option>'}).join("")+'</select><button class="btn" data-act="c-addm">Tambah freelancer</button>';
+  h+='<button class="btn" data-act="c-sim">Simulasi pesan masuk</button></div></div><div class="msgs" id="msgs">';
+  msgs.forEach(function(m){
+    var mine=m.who===n;
+    h+='<div class="msg'+(mine?" me":"")+'"><div class="meta">'+esc(m.who)+' · '+esc(m.role)+' · '+(m.age>0?m.age+" mnt lalu":"baru saja")+(m.edited?" · diedit":"")+'</div>';
+    if(m.deleted){h+='<div class="bub del">Pesan ini dihapus</div></div>';return}
+    if(S.editing===m.id){
+      h+='<div class="bub" style="min-width:260px"><textarea id="ed" rows="2" style="width:100%;color:#14232B">'+esc(m.text)+'</textarea><div class="row mt"><button class="btn pri" data-act="c-save" data-id="'+m.id+'">Simpan</button><button class="btn" data-act="c-cancel">Batal</button></div></div></div>';return;
+    }
+    h+='<div class="bub">'+esc(m.text)+(m.file?'<div class="file">📎 '+esc(m.file.name)+' · '+fmtSize(m.file.size)+'</div>':"")+'</div>';
+    if(r==="admin"&&mine){
+      h+='<div class="acts">'+(m.age<=15?'<button data-act="c-edit" data-id="'+m.id+'">Ubah</button>':'<span>Ubah (lewat 15 mnt)</span>')+(m.age<=60?'<button data-act="c-del" data-id="'+m.id+'">Hapus</button>':'<span>Hapus (lewat 60 mnt)</span>')+'</div>';
+    }
+    h+='</div>';
+  });
+  h+='</div><div class="compose mt"><textarea id="cm" placeholder="Tulis pesan. Enter mengirim, Shift+Enter baris baru." aria-label="Tulis pesan"></textarea><label class="attach">📎 Lampirkan<input type="file" id="cf" hidden></label><button class="btn pri" data-act="c-send">Kirim</button></div><div class="note mt" id="cfn">Berkas: PDF, DOCX, XLSX, PNG, JPG, ZIP (maks. 10 MB). Berkas berisi kunci atau kata sandi ditolak.</div></div>';
+  return h;
+};
+VIEWS.tagihan=function(){
+  var r=role(),ids=visibleProjects().map(function(p){return p.id});
+  var list=S.invoices.filter(function(i){return ids.indexOf(i.p)>-1});
+  var h='<h2>Tagihan</h2><p class="lead">'+(r==="klien"?"Tagihan proyek Anda. Unggah bukti transfer setelah membayar.":"DP 50% dan pelunasan 50%. Hanya Pemilik yang menandai lunas.")+'</p><div class="card">';
+  h+=list.length?'<table><tr><th>No.</th><th>Proyek</th><th>Jenis</th><th>Jumlah</th><th>Status</th><th></th></tr>'+list.map(function(i){
+    var a="";
+    if(r==="klien"&&i.st==="Menunggu pembayaran")a='<label class="btn pri" style="display:inline-block">Unggah bukti<input type="file" hidden data-upload="'+i.id+'"></label>';
+    if(r==="pemilik"&&i.st==="Menunggu verifikasi")a='<div class="row"><button class="btn pri" data-act="inv-paid" data-id="'+i.id+'">Tandai lunas</button><button class="btn" data-act="inv-reject" data-id="'+i.id+'">Tolak bukti</button></div>';
+    if(r==="admin"&&i.st==="Menunggu verifikasi")a='<button class="btn" disabled title="Hanya Pemilik yang menandai lunas">Tandai lunas</button><div class="note">Hanya Pemilik yang dapat menandai lunas.</div>';
+    return '<tr><td>'+i.id+'</td><td>'+esc(i.p)+'</td><td>'+esc(i.jenis)+'</td><td>'+rp(i.jml)+'</td><td>'+chip(i.st)+(i.bukti?'<div class="note">📎 '+esc(i.bukti)+'</div>':"")+'</td><td>'+a+'</td></tr>';
+  }).join("")+'</table>':'<p class="note">Tidak ada tagihan.</p>';
+  return h+'</div>';
+};
+VIEWS.freelancer=function(){
+  var h='<h2>Freelancer</h2><p class="lead">Anggota tim dan beban tugasnya.</p><div class="card"><table><tr><th>Nama</th><th>Keahlian</th><th>Tugas aktif</th><th>Proyek</th></tr>';
+  h+=S.freelancers.map(function(f){
+    var ts=S.tasks.filter(function(t){return t.who===f.nama&&t.st!=="Selesai"});
+    var ps=[];S.tasks.forEach(function(t){if(t.who===f.nama&&ps.indexOf(t.p)<0)ps.push(t.p)});
+    return '<tr><td><b>'+f.nama+'</b></td><td>'+f.skill+'</td><td>'+ts.length+'</td><td>'+(ps.join(", ")||"-")+'</td></tr>';
+  }).join("");
+  return h+'</table></div>';
+};
+VIEWS.klien=function(){
+  var list=visibleProjects();
+  if(!list.some(function(p){return p.id===S.sel}))S.sel=list[0].id;
+  var p=proj(S.sel),st=statusOf(p),idx=STATUSES.indexOf(st);
+  var h='<h2>Portal klien</h2><p class="lead">Selamat datang, Sari. Berikut proyek Anda di Griya Teknologi.</p>'+projectSelect(list);
+  h+='<div class="card"><h3>'+esc(p.nama)+'</h3><div class="steps">'+STATUSES.map(function(s,i){return '<span class="chip '+(i===idx?"cur":i<idx?"done":"")+'">'+esc(s)+'</span>'}).join("")+'</div></div>';
+  var ts=tasksOf(p.id);
+  h+='<div class="card"><h3>Tugas proyek</h3>'+(ts.length?'<table><tr><th>Tugas</th><th>Status</th><th></th></tr>'+ts.map(function(t){
+    var a="";
+    if(t.klien==="menunggu")a='<div class="row"><button class="btn pri" data-act="k-approve" data-id="'+t.id+'">Setujui</button><input type="text" id="note-'+t.id+'" placeholder="Catatan revisi" style="width:170px"><button class="btn" data-act="k-revise" data-id="'+t.id+'">Minta revisi</button></div>'+(t.rev>=2?'<div class="note">Revisi ini yang ke-'+(t.rev+1)+': berbiaya. Biayanya diusulkan Admin dan perlu Anda setujui lebih dulu.</div>':'<div class="note">Revisi gratis: sisa '+(2-t.rev)+' kali.</div>');
+    if(t.klien==="menunggu-biaya-klien")a='<div class="row"><b>Biaya revisi '+rp(t.fee)+'</b><button class="btn pri" data-act="k-fee-ok" data-id="'+t.id+'">Setujui biaya</button></div>';
+    if(t.klien==="menunggu-biaya-admin")a='<span class="note">Admin sedang menyusun biaya revisi.</span>';
+    return '<tr><td>'+esc(t.judul)+'</td><td>'+chip(t.st)+(t.klien==="menunggu"?' <span class="chip c-warn">Menunggu persetujuan Anda</span>':'')+'</td><td>'+a+'</td></tr>';
+  }).join("")+'</table>':'<p class="note">Belum ada tugas.</p>')+'<p class="note mt">Catatan internal tim tidak ditampilkan di sini.</p></div>';
+  var inv=S.invoices.filter(function(i){return i.p===p.id});
+  h+='<div class="card"><h3>Tagihan</h3>'+(inv.length?inv.map(function(i){return '<div class="row" style="justify-content:space-between;padding:6px 0"><span>'+esc(i.jenis)+' · '+rp(i.jml)+'</span>'+chip(i.st)+'</div>'}).join(""):'<p class="note">Belum ada tagihan.</p>')+'</div>';
+  return h+'<button class="btn" data-act="open-chat" data-id="'+p.id+'">Buka chat proyek</button>';
+};
+
+/* ---------- render ---------- */
+function render(){
+  var R=me();
+  if(R.menu.indexOf(S.screen)<0)S.screen=R.home;
+  $("#nav").innerHTML='<div class="who">Masuk sebagai<b>'+esc(R.name)+'</b>'+esc(R.label)+'</div>'+R.menu.map(function(k){return '<button data-go="'+k+'" class="'+(k===S.screen?"on":"")+'">'+SCREENS[k]+'</button>'}).join("");
+  Object.keys(SCREENS).forEach(function(k){
+    var el=$("#v-"+k);
+    el.classList.toggle("on",k===S.screen);
+    /* Only the open screen keeps content, so a role never leaves another role's data in the hidden DOM. */
+    el.innerHTML=k===S.screen?VIEWS[k]():"";
+  });
+  var mine=S.notifs.filter(function(n){return forMe(n)});
+  var unread=mine.filter(function(n){return !n.read}).length;
+  var b=$("#bellN");b.hidden=!unread;b.textContent=unread;
+  var np=$("#notifs");np.classList.toggle("on",S.bellOpen);
+  np.innerHTML=mine.length?mine.slice(0,12).map(function(n){return '<div class="n">'+esc(n.text)+'<small>'+n.t+(n.wa?" · WhatsApp satu arah terkirim":"")+'</small></div>'}).join(""):'<div class="n">Belum ada notifikasi.</div>';
+  var ms=$("#msgs");if(ms)ms.scrollTop=ms.scrollHeight;
+}
+function forMe(n){return n.to===S.role||n.to==="freelancer:"+me().name&&S.role==="freelancer"}
+
+/* ---------- actions ---------- */
+function setPhase(p,f){p.fase=f}
+var ACT={
+  "req-add":function(){var a=$("#rq-nama").value.trim(),b=$("#rq-keb").value.trim();if(a.length<2||b.length<5)return toast("Isi nama dan kebutuhan (minimal 5 karakter).");S.requests.unshift({id:"R-"+(++nextId),nama:a,kebutuhan:b,tgl:"Hari ini"});audit("Permintaan baru dicatat: "+a);toast("Permintaan dicatat.")},
+  "req-quote":function(d){var q=S.requests.filter(function(x){return x.id===d.id})[0];S.requests=S.requests.filter(function(x){return x.id!==d.id});S.quotes.unshift({id:"Q-"+(++nextId),klien:q.nama,judul:q.kebutuhan,harga:0,minggu:4,status:"Draf"});audit("Penawaran dibuat untuk "+q.nama);S.screen="penawaran";toast("Penawaran draf dibuat. Isi harga dan estimasi.")},
+  "q-send":function(d){var q=S.quotes.filter(function(x){return x.id===d.id})[0],h=Number($("#qp-"+d.id).value),m=Number($("#qm-"+d.id).value);if(!(h>0)||!(m>0))return toast("Isi harga dan estimasi minggu lebih dulu.");if(h!==q.harga)audit("Harga penawaran "+q.id+" diubah dari "+rp(q.harga)+" ke "+rp(h));q.harga=h;q.minggu=m;q.status="Terkirim";notify("klien","Penawaran baru: "+q.judul+" ("+rp(h)+")",true);toast("Penawaran dikirim ke klien (notifikasi dan WhatsApp satu arah).")},
+  "q-revise":function(d){var q=S.quotes.filter(function(x){return x.id===d.id})[0];q.status="Draf";audit("Klien meminta revisi penawaran "+q.id);toast("Penawaran kembali ke draf untuk direvisi.")},
+  "q-approve":function(d){var q=S.quotes.filter(function(x){return x.id===d.id})[0];q.status="Disetujui";var id="P-"+(++nextId);S.projects.push({id:id,nama:q.judul,klien:q.klien,nilai:q.harga,fase:"Menunggu DP"});S.members[id]=[];S.chats[id]=[];S.invoices.push({id:"INV-"+nextId+"A",p:id,jenis:"DP 50%",jml:Math.round(q.harga/2),st:"Menunggu pembayaran",bukti:null});audit("Penawaran "+q.id+" disetujui klien, proyek "+id+" dibuat dan tagihan DP 50% terbit");toast("Proyek "+id+" dibuat. Tagihan DP 50% terbit.")},
+  "open-board":function(d){S.sel=d.id;S.screen="papan"},
+  "open-chat":function(d){S.sel=d.id;S.screen="chat"},
+  "p-final":function(d){var p=proj(d.id);setPhase(p,"Menunggu pelunasan");S.invoices.push({id:"INV-"+(++nextId)+"B",p:p.id,jenis:"Pelunasan 50%",jml:Math.round(p.nilai/2),st:"Menunggu pembayaran",bukti:null});audit("Tagihan pelunasan 50% diterbitkan untuk "+p.id);notify("klien","Tagihan pelunasan "+rp(Math.round(p.nilai/2))+" untuk "+p.nama,true);toast("Tagihan pelunasan terbit. Status proyek: Menunggu pelunasan.")},
+  "t-start":function(d){var t=task(d.id);t.st="Dikerjakan";audit("Tugas \""+t.judul+"\" mulai dikerjakan")},
+  "t-submit":function(d){var t=task(d.id);t.st="Direview";t.klien=null;audit("Tugas \""+t.judul+"\" diserahkan untuk review");notify("admin","Tugas \""+t.judul+"\" menunggu review")},
+  "t-assign":function(d){var t=task(d.id),w=$("#as-"+d.id).value;t.who=w;audit("Tugas \""+t.judul+"\" ditugaskan ke "+w);notify("freelancer:"+w,"Anda ditugaskan: "+t.judul);toast("Ditugaskan ke "+w+".")},
+  "t-show":function(d){var t=task(d.id);t.klien="menunggu";audit("Hasil \""+t.judul+"\" ditunjukkan ke klien");notify("klien","Hasil \""+t.judul+"\" menunggu persetujuan Anda",true);toast("Ditunjukkan ke klien.")},
+  "t-return":function(d){var t=task(d.id);t.st="Dikerjakan";t.klien="revisi";audit("Tugas \""+t.judul+"\" dikembalikan ke freelancer");if(t.who)notify("freelancer:"+t.who,"Tugas dikembalikan untuk revisi: "+t.judul);toast("Dikembalikan ke freelancer.")},
+  "t-add":function(){var v=$("#nt").value.trim();if(v.length<3)return toast("Tulis judul tugas.");S.tasks.push({id:"T"+(++nextId),p:S.sel,judul:v,who:null,st:"Belum mulai",rev:0,klien:null,catatan:""});audit("Tugas baru: "+v)},
+  "a-fee":function(d){var t=task(d.id),f=Number($("#fee-"+d.id).value);if(!(f>0))return toast("Isi biaya revisi.");t.fee=f;t.klien="menunggu-biaya-klien";audit("Biaya revisi "+rp(f)+" diusulkan untuk \""+t.judul+"\"");notify("klien","Biaya revisi "+rp(f)+" untuk \""+t.judul+"\" menunggu persetujuan Anda",true);toast("Biaya dikirim ke klien.")},
+  "k-approve":function(d){var t=task(d.id);t.st="Selesai";t.klien="setuju";audit("Klien menyetujui \""+t.judul+"\"");notify("admin","Klien menyetujui \""+t.judul+"\"");toast("Terima kasih, tugas disetujui.")},
+  "k-revise":function(d){var t=task(d.id),note=$("#note-"+d.id).value.trim();if(note.length<5)return toast("Tulis catatan revisi (minimal 5 karakter).");t.rev+=1;t.catatan="Catatan klien: "+note;if(t.rev<=2){t.klien="revisi";t.st="Dikerjakan";audit("Klien meminta revisi gratis ke-"+t.rev+" untuk \""+t.judul+"\"");if(t.who)notify("freelancer:"+t.who,"Revisi diminta: "+t.judul);notify("admin","Klien meminta revisi: "+t.judul);toast("Revisi dikirim ke tim.")}else{t.klien="menunggu-biaya-admin";audit("Klien meminta revisi ke-"+t.rev+" (berbiaya) untuk \""+t.judul+"\"");notify("admin","Revisi ke-"+t.rev+" berbiaya: isi biaya untuk \""+t.judul+"\"");toast("Revisi ke-3 berbiaya. Admin akan mengusulkan biaya untuk Anda setujui.")}},
+  "k-fee-ok":function(d){var t=task(d.id);t.klien="revisi";t.st="Dikerjakan";audit("Klien menyetujui biaya revisi "+rp(t.fee)+" untuk \""+t.judul+"\"");notify("admin","Klien menyetujui biaya revisi: "+t.judul);if(t.who)notify("freelancer:"+t.who,"Revisi berbayar disetujui: "+t.judul);toast("Biaya disetujui, revisi dikerjakan.")},
+  "inv-paid":function(d){var i=inv(d.id),p=proj(i.p);i.st="Lunas";audit("Tagihan "+i.id+" ditandai lunas");if(i.jenis==="DP 50%"){p.fase="kerja"}else{p.fase="Selesai"}notify("klien","Pembayaran "+i.jenis+" diterima. Terima kasih.",true);toast(i.jenis==="DP 50%"?"DP lunas. Proyek mulai dikerjakan.":"Pelunasan lunas. Proyek Selesai.")},
+  "inv-reject":function(d){var i=inv(d.id);i.st="Menunggu pembayaran";i.bukti=null;audit("Bukti transfer "+i.id+" ditolak");notify("klien","Bukti transfer "+i.id+" ditolak. Mohon unggah ulang.",true);toast("Bukti ditolak, klien diminta unggah ulang.")},
+  "c-send":function(){sendMsg()},
+  "c-edit":function(d){S.editing=Number(d.id)},
+  "c-cancel":function(){S.editing=null},
+  "c-save":function(d){var m=msg(d.id),v=$("#ed").value.trim();if(!v)return toast("Pesan tidak boleh kosong.");audit("Pesan diubah. Isi lama disimpan: \""+m.text+"\"");m.text=v;m.edited=true;S.editing=null;toast("Pesan diubah. Isi lama tercatat di jejak internal.")},
+  "c-del":function(d){var m=msg(d.id);audit("Pesan dihapus. Isi lama disimpan: \""+m.text+"\"");m.deleted=true;toast("Pesan dihapus. Isi lama tercatat di jejak internal.")},
+  "c-addm":function(){var s=$("#addm");if(!s||!s.value)return;S.members[S.sel].push(s.value);audit(s.value+" ditambahkan ke chat "+S.sel);notify("freelancer:"+s.value,"Anda ditambahkan ke chat proyek "+S.sel);toast(s.value+" ditambahkan ke ruang chat.")},
+  "c-sim":function(){var from=role()==="klien"?{who:"Maya",role:"Admin",text:"Halo Kak, ada yang bisa kami bantu?"}:{who:"Sari (Kopi Senja)",role:"Klien",text:"Halo, kapan halaman katalog selesai?"};S.chats[S.sel].push({id:++nextId,who:from.who,role:from.role,text:from.text,age:0});toast("Pesan masuk dari "+from.who+" tampil langsung.")}
+};
+function task(id){return S.tasks.filter(function(t){return t.id===id})[0]}
+function inv(id){return S.invoices.filter(function(t){return t.id===id})[0]}
+function msg(id){return S.chats[S.sel].filter(function(m){return m.id===Number(id)})[0]}
+var pendingFile=null;
+function sendMsg(){
+  var ta=$("#cm"),v=ta.value.trim();
+  if(!v&&!pendingFile)return toast("Tulis pesan atau lampirkan berkas.");
+  S.chats[S.sel].push({id:++nextId,who:me().name,role:me().label.split(" ")[0],text:v,file:pendingFile,age:0});
+  var to=role()==="klien"?"admin":"klien";
+  notify(to,"Pesan baru di chat "+S.sel+" dari "+me().name,to==="klien");
+  pendingFile=null;
+  toast("Terkirim. Penerima diberi notifikasi"+(to==="klien"?" (WhatsApp satu arah)":"")+".");
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click",function(e){
+  var go=e.target.closest("[data-go]");
+  if(go){S.screen=go.dataset.go;S.editing=null;render();return}
+  if(e.target.closest("#bell")){S.bellOpen=!S.bellOpen;if(S.bellOpen)S.notifs.forEach(function(n){if(forMe(n))n.read=true});render();return}
+  if(S.bellOpen&&!e.target.closest("#notifs")){S.bellOpen=false}
+  var b=e.target.closest("[data-act]");
+  if(b&&ACT[b.dataset.act]){ACT[b.dataset.act](b.dataset,b)}
+  render();
+});
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.id==="role"){S.role=t.value;S.screen=me().home;S.editing=null;S.bellOpen=false;render();return}
+  if(t.dataset.sel){S.sel=t.value;render();return}
+  if(t.id==="cf"&&t.files[0]){
+    var f=t.files[0],err=checkFile(f);
+    if(err){pendingFile=null;t.value="";toast(err);return}
+    pendingFile={name:f.name,size:f.size};$("#cfn").textContent="Terlampir: "+f.name+" ("+fmtSize(f.size)+")";return;
+  }
+  if(t.dataset.upload&&t.files[0]){
+    var f2=t.files[0],err2=checkFile(f2),i=inv(t.dataset.upload);
+    if(err2){toast(err2);return}
+    i.st="Menunggu verifikasi";i.bukti=f2.name;audit("Bukti transfer "+i.id+" diunggah klien");notify("pemilik","Bukti transfer "+i.id+" menunggu verifikasi");toast("Bukti terunggah. Pemilik akan memverifikasi.");render();
+  }
+});
+document.addEventListener("keydown",function(e){
+  if(e.target.id==="cm"&&e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();sendMsg();render()}
+});
+render();
+})();
+</script>
+</body>
+</html>
