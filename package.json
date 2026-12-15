@@ -1,0 +1,5 @@
+{
+  "name": "demo-gritech",
+  "private": true,
+  "description": "Penanda stack untuk executor Prosite (izin npm/npx pada akar repo). Kode aplikasi ada di backend/ dan frontend/; jangan tambahkan dependensi di sini."
+}
