@@ -1,0 +1,421 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		09EBF3A4F8AE2327299007C6 /* APIClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B7CC5F6893B60CDA2EB4CE5 /* APIClientTests.swift */; };
+		382CA06180459F6679CFB6CE /* APIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DD035572B971C58138669AC /* APIClient.swift */; };
+		C7EDEB578884366568113AD8 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F62EE373993CD73C20B2A02E /* HomeView.swift */; };
+		F14DF528DECAFF34D10D1CB9 /* GritechApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4552555424984753DC0444D4 /* GritechApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		41E72EBEFDB2874099DE8EA2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4EA01F309CBDD2BF78EACC5B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B0C51DD058DA52ED7B35619A;
+			remoteInfo = Gritech;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0D2DB789FC1AAE6EC28CD814 /* GritechTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = GritechTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		215BEAF688F3956663E010E6 /* Gritech.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Gritech.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4552555424984753DC0444D4 /* GritechApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GritechApp.swift; sourceTree = "<group>"; };
+		4DD035572B971C58138669AC /* APIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClient.swift; sourceTree = "<group>"; };
+		8B7CC5F6893B60CDA2EB4CE5 /* APIClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIClientTests.swift; sourceTree = "<group>"; };
+		F62EE373993CD73C20B2A02E /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		30557B6F9E4BF9BFFB8DEC22 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F62EE373993CD73C20B2A02E /* HomeView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		AF3D1DCFE7DC23E0DFE39A1A = {
+			isa = PBXGroup;
+			children = (
+				F176569C890D669B5FB6B789 /* Gritech */,
+				D4633A54FE626F08ABF57184 /* GritechTests */,
+				DE46EF078067C95A5003C18F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D4633A54FE626F08ABF57184 /* GritechTests */ = {
+			isa = PBXGroup;
+			children = (
+				8B7CC5F6893B60CDA2EB4CE5 /* APIClientTests.swift */,
+			);
+			path = GritechTests;
+			sourceTree = "<group>";
+		};
+		D56C79B751D37A716A5240D1 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				4DD035572B971C58138669AC /* APIClient.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		DE46EF078067C95A5003C18F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				215BEAF688F3956663E010E6 /* Gritech.app */,
+				0D2DB789FC1AAE6EC28CD814 /* GritechTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		F176569C890D669B5FB6B789 /* Gritech */ = {
+			isa = PBXGroup;
+			children = (
+				4552555424984753DC0444D4 /* GritechApp.swift */,
+				D56C79B751D37A716A5240D1 /* Services */,
+				30557B6F9E4BF9BFFB8DEC22 /* Views */,
+			);
+			path = Gritech;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1423C2DAA2932DF335008A82 /* GritechTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 12C5F3515431414600717DA4 /* Build configuration list for PBXNativeTarget "GritechTests" */;
+			buildPhases = (
+				E04070F46DBA962283A3C4CE /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				89A849FBF24DB32D9F924D9D /* PBXTargetDependency */,
+			);
+			name = GritechTests;
+			packageProductDependencies = (
+			);
+			productName = GritechTests;
+			productReference = 0D2DB789FC1AAE6EC28CD814 /* GritechTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B0C51DD058DA52ED7B35619A /* Gritech */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 58D75CF606F9F26CF3BB3DF1 /* Build configuration list for PBXNativeTarget "Gritech" */;
+			buildPhases = (
+				553F906C3C2764C4392DC367 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Gritech;
+			packageProductDependencies = (
+			);
+			productName = Gritech;
+			productReference = 215BEAF688F3956663E010E6 /* Gritech.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4EA01F309CBDD2BF78EACC5B /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 7DF715A871B996ED73FDE3AF /* Build configuration list for PBXProject "Gritech" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = AF3D1DCFE7DC23E0DFE39A1A;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = DE46EF078067C95A5003C18F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				B0C51DD058DA52ED7B35619A /* Gritech */,
+				1423C2DAA2932DF335008A82 /* GritechTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		553F906C3C2764C4392DC367 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				382CA06180459F6679CFB6CE /* APIClient.swift in Sources */,
+				F14DF528DECAFF34D10D1CB9 /* GritechApp.swift in Sources */,
+				C7EDEB578884366568113AD8 /* HomeView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E04070F46DBA962283A3C4CE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				09EBF3A4F8AE2327299007C6 /* APIClientTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		89A849FBF24DB32D9F924D9D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B0C51DD058DA52ED7B35619A /* Gritech */;
+			targetProxy = 41E72EBEFDB2874099DE8EA2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		02FE7A1CEBA0305415FCA622 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				API_URL = "http://localhost:8080/api";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_API_URL = "$(API_URL)";
+				INFOPLIST_KEY_CFBundleDisplayName = "Griya Teknologi";
+				INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = id.gritech.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5B9F6A7DBE111DC2210BFEA6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = id.gritech.GritechTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Gritech.app/Gritech";
+			};
+			name = Debug;
+		};
+		64B1DF19C538DB26E24226AE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		C27791AC1AB01DB857BE1590 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		C72A319DD376A47C41DE92C3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = id.gritech.GritechTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Gritech.app/Gritech";
+			};
+			name = Release;
+		};
+		ECE4769B3A133F938C9331DF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				API_URL = "http://localhost:8080/api";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_API_URL = "$(API_URL)";
+				INFOPLIST_KEY_CFBundleDisplayName = "Griya Teknologi";
+				INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = id.gritech.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		12C5F3515431414600717DA4 /* Build configuration list for PBXNativeTarget "GritechTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5B9F6A7DBE111DC2210BFEA6 /* Debug */,
+				C72A319DD376A47C41DE92C3 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		58D75CF606F9F26CF3BB3DF1 /* Build configuration list for PBXNativeTarget "Gritech" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				02FE7A1CEBA0305415FCA622 /* Debug */,
+				ECE4769B3A133F938C9331DF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7DF715A871B996ED73FDE3AF /* Build configuration list for PBXProject "Gritech" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				64B1DF19C538DB26E24226AE /* Debug */,
+				C27791AC1AB01DB857BE1590 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4EA01F309CBDD2BF78EACC5B /* Project object */;
+}

@@ -1,0 +1,40 @@
+name: Gritech
+options:
+  bundleIdPrefix: id.gritech
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    GENERATE_INFOPLIST_FILE: YES
+targets:
+  Gritech:
+    type: application
+    platform: iOS
+    sources: [Gritech]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: id.gritech.app
+        INFOPLIST_KEY_CFBundleDisplayName: Griya Teknologi
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait
+        API_URL: "http://localhost:8080/api"
+        INFOPLIST_KEY_API_URL: $(API_URL)
+        INFOPLIST_KEY_NSAppTransportSecurity_NSAllowsLocalNetworking: YES
+  GritechTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [GritechTests]
+    dependencies:
+      - target: Gritech
+schemes:
+  Gritech:
+    build:
+      targets:
+        Gritech: all
+    test:
+      targets: [GritechTests]
